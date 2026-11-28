@@ -1,0 +1,63 @@
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.io.IOException;
+
+public class BudgetTracker {
+	private static final String budgetFile = "expenses.csv";
+	public static void main(String[] args) {
+		IO.println("Welcome to Budget Tracker!");
+		boolean end = false;
+		while(end == false) {
+			//printMenu handles the users input and returns the choice they made, which is then entered into the switch statements
+			int choice = printMenu();
+			//used switch instead of if statements because it is cleaner in comparison to a multiple long if-else statements 
+			switch(choice) {
+				case 1 -> viewExpenses();
+				case 2 -> addExpense();
+				case 3 -> calculateEnd(500.00);
+				case 4 -> {
+					IO.println("Goodbye!");
+					end = true;
+				}
+				default -> IO.println("Invalid. Chose a number between 1 and 4!");
+			}
+			
+
+		}
+
+	}
+
+
+}
+
+private static int printMenu() {
+	IO.println("Main Menu");
+	IO.println("1. View Expenses");
+	IO.println("2. Add Expense");
+	IO.println("3. Calculate Remaining Budget");
+	IO.println("4. Exit Budget Tracker");
+	String input = IO.readln("Choose an option: ");
+	if(input == null) {
+		return -1;
+	}
+	try {
+		return Integer.parseInt(input.trim());
+	} catch (Exception e) {
+		return -1;
+	}
+}
+
+private static void viewExpenses() {
+
+}
+
+private static void addExpense(){
+	String description = IO.readln("Enter description (ex: groceries): ");	
+	String amount = IO.readln("Enter amount (ex: 40.50): ");
+}
+
+private static void calculateEnd(double totalBudget) {
+
+}
