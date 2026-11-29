@@ -16,7 +16,7 @@ I want to build a java command-line tool that allows users to input their expens
 - User input is appended to the CSV file 
 - File is read and remaining budget is calculated and then printed out
 
-[System diagram](docs/systemdiagram.pdf)
+[System diagram](docs/systemdiagramnew.pdf)
 
 ## Tech Stack
 
