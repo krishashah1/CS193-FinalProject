@@ -8,6 +8,16 @@ public class BudgetTracker {
 	private static final String budgetFile = "expenses.csv";
 	public static void main(String[] args) {
 		IO.println("Welcome to Budget Tracker!");
+		double totalBudget = 500.00;
+		String userBudget = IO.readln("Enter the total budget for the trip: ");
+		try {
+			double value = Double.parseDouble(userBudget.trim());
+			if(value > 0) {
+				totalBudget = value;
+			}
+		} catch (Exception e) {
+			IO.println("Invalid amount. Setting the budget to $500.00);
+		}
 		boolean end = false;
 		while(end == false) {
 			//printMenu handles the users input and returns the choice they made, which is then entered into the switch statements
@@ -16,7 +26,7 @@ public class BudgetTracker {
 			switch(choice) {
 				case 1 -> viewExpenses();
 				case 2 -> addExpense();
-				case 3 -> calculateEnd(500.00);
+				case 3 -> calculateEnd(totalBudget);
 				case 4 -> {
 					IO.println("Goodbye!");
 					end = true;
@@ -97,9 +107,9 @@ public class BudgetTracker {
 		double transportSpent = 0.0;
 		double foodSpent = 0.0;
 		double activitiesSpent = 0.0;
-		double transportBudget = 200.00;
-		double foodBudget = 150.00;
-		double activitiesBudget = 150.00;
+		double transportBudget = totalBudget * 0.40;
+		double foodBudget = totalBudget * 0.30;
+		double activitiesBudget = totalBudget * 0.30;
 		try (BufferedReader br  = new BufferedReader(new FileReader(budgetFile))) {
 			String line = "";
 			while((line = br.readLine()) != null) {
