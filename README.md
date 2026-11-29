@@ -47,7 +47,7 @@ I want to build a java command-line tool that allows users to input their expens
 
 ## Demo
 
-Video Walkthrough: 
+Video Walkthrough: https://drive.google.com/file/d/1-G8yEyDS4nFGX8NxU79UD-ycge3k9hn8/view?usp=sharing
 
 ## Author
 
