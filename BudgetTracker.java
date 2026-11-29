@@ -56,6 +56,12 @@ private static void viewExpenses() {
 private static void addExpense(){
 	String description = IO.readln("Enter description (ex: groceries): ");	
 	String amount = IO.readln("Enter amount (ex: 40.50): ");
+	try (PrintWriter pw  = new PrintWriter(new FileWriter(budgetFile, true) {
+		pw.println(description + "," + amount);
+		IO.println("Expense recorded to the CSV file");
+	} catch (IOException e) {
+		IO.println("Error saving expense");
+	}
 }
 
 private static void calculateEnd(double totalBudget) {
