@@ -50,7 +50,20 @@ private static int printMenu() {
 }
 
 private static void viewExpenses() {
-
+	IO.println("Expenses");
+	try(BufferedReader br = new BufferedReader(new FileReader(budgetFile))) {
+		String line = "";
+		boolean info = false;
+		while((line = br.readLine()) != null) {
+			info = true;
+			IO.println(line);
+		}
+		if(info == false){
+			IO.println("No expenses are in the file");
+		}
+	} catch (IOException e) {
+		IO.println("No expenses are in the file");
+	}
 }
 
 private static void addExpense(){
