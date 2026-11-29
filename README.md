@@ -12,7 +12,7 @@ I want to build a java command-line tool that allows users to input their expens
 
 ## How It Works (MVP Scope)
 
-- Java command-line tool that allows users to input their expenses and see the remaining budget
+- Java command-line tool that allows users to input their budget and all their expenses during the trip
 - User input is appended to the CSV file 
 - File is read and remaining budget is calculated and then printed out
 
@@ -21,15 +21,34 @@ I want to build a java command-line tool that allows users to input their expens
 ## Tech Stack
 
 - **Language:** Java
-- **Libraries:** java.io.FileWriter, java.io.PrintWriter, java.io.BufferedReader, java.io.FileReader
+- **Libraries:** java.io.FileWriter, java.io.PrintWriter, java.io.BufferedReader, java.io.FileReader, java.io.IOException
 - **External tools:** None
+
+## Cloning
+
+- Install Java if it is not already installed
+- Type this into terminal:
+  git clone [https://github.com/krishashah1/CS193-FinalProject.git](https://github.com/krishashah1/CS193-FinalProject.git)
+  cd CS193-FinalProject
+- Compile the class and run it:
+  javac BudgetTracker.java
+  java BudgetTracker
 
 ## Roadmap
 
-- Split the budget into categories 
-- User enters which category they spent money in 
-- Summary of money remaining in each category is printed out for the user to see 
+- [x] Users are able to enter in their budget
+- [x] Budget is split into different categories
+- [x] Users pick from different options  
+- [x] Users are able to add an expense, view all their expenses, and view their remaining budget
+- [x] Users enter an expense into a category with a description and the amount
+- [x] Users expense are added to the CSV file with PrintWriter
+- [x] Users expenses are read and calculated from the CSV file with BufferedReader
+- [x] Summary of money remaining in each category is printed out for the user to see 
+
+## Demo
+
+Video Walkthrough: 
 
 ## Author
 
-Krisha Shah, https://github.com/krishashah
+Krisha Shah, https://github.com/krishashah1
