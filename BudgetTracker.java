@@ -65,10 +65,27 @@ public class BudgetTracker {
 	}
 
 	private static void addExpense(){
+		IO.println("Select a Category:");
+		IO.println("1. Transportation/Living");
+		IO.println("2. Food");
+		IO.println("3. Activities");
+		String cat = IO.readln("Select a category (1-3): ");
+		String category = "Activities";
+		try {
+			int num = Integer.parseInt(cat.trim());
+			category = switch(num) {
+				case 1 -> "Transportation";
+				case 2 -> "Food";
+				case 3 -> "Activities";
+				default -> "Activities";
+			};
+		} catch (Exception e) {
+			IO.println("Invalid input");
+		}
 		String description = IO.readln("Enter description (ex: groceries): ");	
 		String amount = IO.readln("Enter amount (ex: 40.50): ");
 		try (PrintWriter pw  = new PrintWriter(new FileWriter(budgetFile, true))) {
-			pw.println(description + "," + amount);
+			pw.println(category + "," + description + "," + amount);
 			IO.println("Expense recorded to the CSV file");
 		} catch (IOException e) {
 			IO.println("Error saving expense");
@@ -77,13 +94,25 @@ public class BudgetTracker {
 
 	private static void calculateEnd(double totalBudget) {
 		double totalSpent = 0.0;
+		double transportSpent = 0.0;
+		double foodSpent = 0.0;
+		double activitiesSpent = 0.0;
+		double transportBudget = 200.00;
+		double foodBudget = 150.00;
+		double activitiesBudget = 150.00;
 		try (BufferedReader br  = new BufferedReader(new FileReader(budgetFile))) {
 			String line = "";
 			while((line = br.readLine()) != null) {
-				String[] parts = line.split(",");
-				if(parts.length >= 2) {
-					double amount = Double.parseDouble(parts[1].trim());
+				String[] arr  = line.split(",");
+				if(arr.length >= 3) {
+					String category = arr[0].trim();
+					double amount = Double.parseDouble(arr[2].trim());
 					totalSpent += amount;
+					switch (category) {
+						case "Transportation" -> transportSpent += amount;
+						case "Food" -> foodSpent += amount;
+						default -> activitiesSpent += amount;
+					}
 				}
 			}
 		} catch (IOException e) {
@@ -92,7 +121,11 @@ public class BudgetTracker {
 			IO.println("Error with information in the file");
 		}
 		double remaining = totalBudget - totalSpent;
+		IO.println("Budget Summary");
 		IO.println("Starting Budget: $" + String.format("%.2f", totalBudget));
+		IO.println("Transportation/Living -> Spent: $" + String.format("%.2f", transportSpent) + " | Remaining: $" + String.format("%.2f", transportBudget - transportSpent));
+		IO.println("Food -> Spent: $" + String.format("%.2f", foodSpent) + " | Remaining: $" + String.format("%.2f", foodBudget-foodSpent));
+		IO.println("Activities -> Spent: $" + String.format("%.2f", activitiesSpent) + " | Remaining: $" + String.format("%.2f", activitiesBudget - activitiesSpent));
 		IO.println("Total Spent: $" + String.format("%.2f", totalSpent));
 		IO.println("Remaining: $" + String.format("%.2f", remaining));
 	}	
