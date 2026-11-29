@@ -16,7 +16,7 @@ public class BudgetTracker {
 				totalBudget = value;
 			}
 		} catch (Exception e) {
-			IO.println("Invalid amount. Setting the budget to $500.00);
+			IO.println("Invalid amount. Setting the budget to $500.00");
 		}
 		boolean end = false;
 		while(end == false) {
