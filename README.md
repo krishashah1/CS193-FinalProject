@@ -28,11 +28,11 @@ I want to build a java command-line tool that allows users to input their expens
 
 - Install Java if it is not already installed
 - Type this into terminal:
-  git clone [https://github.com/krishashah1/CS193-FinalProject.git](https://github.com/krishashah1/CS193-FinalProject.git)
-  cd CS193-FinalProject
+  - git clone [https://github.com/krishashah1/CS193-FinalProject.git](https://github.com/krishashah1/CS193-FinalProject.git)
+  - cd CS193-FinalProject
 - Compile the class and run it:
-  javac BudgetTracker.java
-  java BudgetTracker
+  - javac BudgetTracker.java
+  - java BudgetTracker
 
 ## Roadmap
 
