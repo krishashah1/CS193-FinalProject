@@ -91,5 +91,9 @@ public class BudgetTracker {
 		} catch (NumberFormatException e) {
 			IO.println("Error with information in the file");
 		}
+		double remaining = totalBudget - totalSpent;
+		IO.println("Starting Budget: $" + String.format("%.2f", totalBudget));
+		IO.println("Total Spent: $" + String.format("%.2f", totalSpent));
+		IO.println("Remaining: $" + String.format("%.2f", remaining));
 	}	
 }
