@@ -30,53 +30,66 @@ public class BudgetTracker {
 	}
 
 
-}
-
-private static int printMenu() {
-	IO.println("Main Menu");
-	IO.println("1. View Expenses");
-	IO.println("2. Add Expense");
-	IO.println("3. Calculate Remaining Budget");
-	IO.println("4. Exit Budget Tracker");
-	String input = IO.readln("Choose an option: ");
-	if(input == null) {
-		return -1;
-	}
-	try {
-		return Integer.parseInt(input.trim());
-	} catch (Exception e) {
-		return -1;
-	}
-}
-
-private static void viewExpenses() {
-	IO.println("Expenses");
-	try(BufferedReader br = new BufferedReader(new FileReader(budgetFile))) {
-		String line = "";
-		boolean info = false;
-		while((line = br.readLine()) != null) {
-			info = true;
-			IO.println(line);
+	private static int printMenu() {
+		IO.println("Main Menu");
+		IO.println("1. View Expenses");
+		IO.println("2. Add Expense");
+		IO.println("3. Calculate Remaining Budget");
+		IO.println("4. Exit Budget Tracker");
+		String input = IO.readln("Choose an option: ");
+		if(input == null) {
+			return -1;
+		}	
+		try {
+			return Integer.parseInt(input.trim());
+		} catch (Exception e) {
+			return -1;
 		}
-		if(info == false){
+	}	
+
+	private static void viewExpenses() {
+		IO.println("Expenses");
+		try(BufferedReader br = new BufferedReader(new FileReader(budgetFile))) {
+			String line = "";
+			boolean info = false;
+			while((line = br.readLine()) != null) {
+				info = true;
+				IO.println(line);
+			}
+			if(info == false){
+				IO.println("No expenses are in the file");
+			}
+		} catch (IOException e) {
 			IO.println("No expenses are in the file");
 		}
-	} catch (IOException e) {
-		IO.println("No expenses are in the file");
 	}
-}
 
-private static void addExpense(){
-	String description = IO.readln("Enter description (ex: groceries): ");	
-	String amount = IO.readln("Enter amount (ex: 40.50): ");
-	try (PrintWriter pw  = new PrintWriter(new FileWriter(budgetFile, true) {
-		pw.println(description + "," + amount);
-		IO.println("Expense recorded to the CSV file");
-	} catch (IOException e) {
-		IO.println("Error saving expense");
+	private static void addExpense(){
+		String description = IO.readln("Enter description (ex: groceries): ");	
+		String amount = IO.readln("Enter amount (ex: 40.50): ");
+		try (PrintWriter pw  = new PrintWriter(new FileWriter(budgetFile, true))) {
+			pw.println(description + "," + amount);
+			IO.println("Expense recorded to the CSV file");
+		} catch (IOException e) {
+			IO.println("Error saving expense");
+		}
 	}
-}
 
-private static void calculateEnd(double totalBudget) {
-
+	private static void calculateEnd(double totalBudget) {
+		double totalSpent = 0.0;
+		try (BufferedReader br  = new BufferedReader(new FileReader(budgetFile))) {
+			String line = "";
+			while((line = br.readLine()) != null) {
+				String[] parts = line.split(",");
+				if(parts.length >= 2) {
+					double amount = Double.parseDouble(parts[1].trim());
+					totalSpent += amount;
+				}
+			}
+		} catch (IOException e) {
+			IO.println("Error reading file");	
+		} catch (NumberFormatException e) {
+			IO.println("Error with information in the file");
+		}
+	}	
 }
