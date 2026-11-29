@@ -20,9 +20,8 @@ public class BudgetTracker {
 		}
 		boolean end = false;
 		while(end == false) {
-			//printMenu handles the users input and returns the choice they made, which is then entered into the switch statements
 			int choice = printMenu();
-			//used switch instead of if statements because it is cleaner in comparison to a multiple long if-else statements 
+			//used switch instead of if statements because it is cleaner in comparison to  multiple long if-else statements 
 			switch(choice) {
 				case 1 -> viewExpenses();
 				case 2 -> addExpense();
@@ -94,6 +93,7 @@ public class BudgetTracker {
 		}
 		String description = IO.readln("Enter description (ex: groceries): ");	
 		String amount = IO.readln("Enter amount (ex: 40.50): ");
+		//Used true below to ensure that the information is being appended to the file and not overwritten
 		try (PrintWriter pw  = new PrintWriter(new FileWriter(budgetFile, true))) {
 			pw.println(category + "," + description + "," + amount);
 			IO.println("Expense recorded to the CSV file");
@@ -107,6 +107,7 @@ public class BudgetTracker {
 		double transportSpent = 0.0;
 		double foodSpent = 0.0;
 		double activitiesSpent = 0.0;
+		//Instead of hardcoding the budget for each category, I allocated the budget for each category by using the total budget and how important each category is during a trip
 		double transportBudget = totalBudget * 0.40;
 		double foodBudget = totalBudget * 0.30;
 		double activitiesBudget = totalBudget * 0.30;
@@ -118,6 +119,7 @@ public class BudgetTracker {
 					String category = arr[0].trim();
 					double amount = Double.parseDouble(arr[2].trim());
 					totalSpent += amount;
+					//Used a switch statement as it is cleaner for small changes then multiple if-else statements
 					switch (category) {
 						case "Transportation" -> transportSpent += amount;
 						case "Food" -> foodSpent += amount;
